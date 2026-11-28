@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kart &amp; Co. — E-Commerce Product Listing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Storefront Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Kart &amp; Co.</span>
+      </div>
+
+      <nav class="top-nav">
+        <button class="nav-pill active" data-view="catalog">Catalog</button>
+        <button class="nav-pill" data-view="low-stock">Low Stock <span id="nav-low-count" class="pill-count">0</span></button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="theme-toggle" class="ghost-btn" title="Toggle Theme">🌙</button>
+        <button id="open-modal-btn" class="accent-btn">+ Add Product</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Interactive Storefront Info Slider -->
+    <section class="slider-wrapper" aria-label="Featured Store Highlights">
+      <div class="slides-track" id="slides-track">
+        <!-- Slide 1 -->
+        <div class="slide slide-warm">
+          <div class="slide-content">
+            <span class="slide-tag">SEASONAL COLLECTION • 2026</span>
+            <h2>Curated Essentials Ready to Ship</h2>
+            <p>Explore our latest audio gear, everyday apparel, and footwear with real-time stock tracking across every category.</p>
+            <button class="slide-btn" data-jump-cat="Electronics">Browse Electronics →</button>
+          </div>
+          <div class="slide-visual">🎧</div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide-olive">
+          <div class="slide-content">
+            <span class="slide-tag">INVENTORY MANAGEMENT</span>
+            <h2>Live Stock Controls on Every Card</h2>
+            <p>Adjust unit quantities on the fly with + and − controls, or switch to Low Stock view to spot items under 5 units.</p>
+            <button class="slide-btn" data-jump-view="low-stock">Check Low Stock →</button>
+          </div>
+          <div class="slide-visual">📦</div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide-slate">
+          <div class="slide-content">
+            <span class="slide-tag">CATALOG EXPANSION</span>
+            <h2>Launch New Listings in Seconds</h2>
+            <p>Add new products with custom pricing, category tags, and opening stock counts—automatically saved in your browser.</p>
+            <button class="slide-btn" id="slide-add-btn">+ Add New Item</button>
+          </div>
+          <div class="slide-visual">🏷️</div>
+        </div>
+      </div>
+
+      <button class="slider-arrow prev" id="prev-slide" aria-label="Previous slide">‹</button>
+      <button class="slider-arrow next" id="next-slide" aria-label="Next slide">›</button>
+
+      <div class="slider-dots" id="slider-dots">
+        <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+        <button class="dot" data-index="1" aria-label="Slide 2"></button>
+        <button class="dot" data-index="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- Storefront Intro + Summary Strip -->
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <p class="eyebrow">PRODUCT CATALOG &amp; INVENTORY</p>
+        <h1 id="page-title">Storefront Listings</h1>
+        <p class="hero-sub">Browse items, filter by category, and adjust stock right from each card.</p>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <span class="mini-label">Products</span>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">Low Stock</span>
+          <strong id="stat-lowstock">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">Catalog Value</span>
+          <strong id="stat-value">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Pills -->
+    <section class="toolbar">
+      <div class="category-pills" id="category-pills">
+        <button class="cat-pill active" data-category="All">All</button>
+        <button class="cat-pill" data-category="Electronics">Electronics</button>
+        <button class="cat-pill" data-category="Clothing">Clothing</button>
+        <button class="cat-pill" data-category="Footwear">Footwear</button>
+        <button class="cat-pill" data-category="Accessories">Accessories</button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="Search by product name..." />
+      </div>
+    </section>
+
+    <!-- Product Card Grid -->
+    <section id="product-grid" class="product-grid">
+      <!-- Cards rendered by script.js -->
+    </section>
+
+    <!-- Storefront Info Highlights Footer -->
+    <footer class="store-footer">
+      <div class="footer-grid">
+        <div class="footer-card">
+          <h4>🚚 Fast Dispatch</h4>
+          <p>In-stock catalog items ship within 24 hours with live inventory sync.</p>
+        </div>
+        <div class="footer-card">
+          <h4>📊 Smart Restock Threshold</h4>
+          <p>Products dropping below 5 units are automatically flagged as Low Stock.</p>
+        </div>
+        <div class="footer-card">
+          <h4>💾 Local Persistence</h4>
+          <p>All added items and stock updates stay saved automatically in your browser.</p>
+        </div>
+      </div>
+      <p class="footer-note">Kart &amp; Co. — E-Commerce Product Listing System</p>
+    </footer>
+  </main>
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay hidden" id="product-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Add Product</h2>
+        <button id="close-modal-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="product-form">
+        <label>
+          Product Name
+          <input type="text" id="prod-name" placeholder="e.g. Canvas Everyday Tote" required />
+        </label>
+        <label>
+          Category
+          <select id="prod-category">
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            Price (₹)
+            <input type="number" id="prod-price" min="1" placeholder="1499" required />
+          </label>
+          <label>
+            Stock Qty
+            <input type="number" id="prod-stock" min="0" placeholder="10" required />
+          </label>
+        </div>
+        <button type="submit" class="accent-btn full-btn">Add to Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
